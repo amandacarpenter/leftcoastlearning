@@ -1,887 +1,196 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Left Coast Learning LLC</title>
-  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <meta name="description" content="Left Coast Learning LLC is a California-based EdTech company building accessibility-first tools for learning and education. Home of Remedy508." />
-  <meta property="og:title" content="Left Coast Learning" />
-  <meta property="og:description" content="Building accessibility-first tools for learning and education. Home of Remedy508." />
-  <meta property="og:type" content="website" />
-
-  <link rel="preconnect" href="https://api.fontshare.com" />
-  <link href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&f[]=general-sans@300,400,500,600&display=swap" rel="stylesheet" />
-
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --white:       #ffffff;
-      --off-white:   #f8f9fa;
-      --slate-50:    #f1f3f5;
-      --slate-200:   #dee2e6;
-      --slate-400:   #868e96;
-      --slate-600:   #495057;
-      --slate-800:   #343a40;
-      --slate-900:   #212529;
-      --teal:        #076d86;
-      --teal-dark:   #055a70;
-      --teal-light:  #d0eef5;
-      --accent:      #076d86;
-      --accent-dark: #055a70;
-
-      --font-display: 'Clash Display', 'General Sans', sans-serif;
-      --font-body:    'General Sans', 'Helvetica Neue', sans-serif;
-
-      --radius-sm: 0.375rem;
-      --radius-md: 0.5rem;
-      --radius-lg: 0.875rem;
-      --radius-xl: 1.25rem;
-      --radius-full: 9999px;
-
-      --shadow-sm: 0 1px 3px rgba(33,37,41,0.07);
-      --shadow-md: 0 4px 16px rgba(33,37,41,0.09);
-      --shadow-lg: 0 12px 40px rgba(33,37,41,0.12);
-    }
-
-    html {
-      scroll-behavior: smooth;
-      -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
-    }
-
-    body {
-      font-family: var(--font-body);
-      font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
-      color: var(--slate-900);
-      background: var(--white);
-      line-height: 1.6;
-    }
-
-    img, svg { display: block; max-width: 100%; }
-    a { color: inherit; }
-
-    /* ── NAV ── */
-    .nav {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(255,255,255,0.94);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--slate-200);
-    }
-    .nav__inner {
-      max-width: 1100px;
-      margin-inline: auto;
-      padding: 1rem clamp(1.5rem, 5vw, 3rem);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .nav__logo {
-      display: flex;
-      align-items: center;
-      gap: 0.625rem;
-      text-decoration: none;
-    }
-    .nav__logo-mark {
-      width: 36px;
-      height: 36px;
-      border-radius: var(--radius-md);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      overflow: hidden;
-    }
-    .nav__logo-text {
-      font-family: var(--font-display);
-      font-size: 1rem;
-      color: var(--slate-900) !important;
-      line-height: 1.15;
-    }
-    .nav__logo-sub {
-      display: block;
-      font-family: var(--font-body);
-      font-size: 0.6875rem;
-      font-weight: 400;
-      color: var(--slate-400);
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-    }
-    .nav__cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.375rem;
-      font-family: var(--font-body);
-      font-size: 0.875rem;
-      font-weight: 500;
-      color: var(--white);
-      background: var(--teal);
-      padding: 0.5rem 1.125rem;
-      border-radius: var(--radius-full);
-      text-decoration: none;
-      border: 2px solid var(--teal);
-      transition: background 160ms ease, color 160ms ease;
-    }
-    .nav__cta:hover {
-      background: var(--teal-dark);
-      border-color: var(--teal-dark);
-    }
-
-    /* ── HERO ── */
-    .hero-section {
-      background: var(--slate-900);
-    }
-    .hero {
-      max-width: 780px;
-      margin-inline: auto;
-      padding: clamp(5rem, 12vw, 8rem) clamp(1.5rem, 5vw, 3rem) clamp(4rem, 8vw, 6rem);
-    }
-
-    /* hero wordmark visual */
-    .hero__wordmark {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 0;
-      user-select: none;
-    }
-    .hero__wm-line {
-      font-family: var(--font-display);
-      font-weight: 700;
-      line-height: 0.92;
-      letter-spacing: -0.03em;
-      color: var(--slate-200);
-      text-transform: uppercase;
-    }
-    .hero__wm-line--1 { font-size: clamp(3rem, 2rem + 4vw, 6rem); }
-    .hero__wm-line--2 { font-size: clamp(3rem, 2rem + 4vw, 6rem); }
-    .hero__wm-line--3 { font-size: clamp(3rem, 2rem + 4vw, 6rem); }
-    .hero__wm-divider {
-      display: block;
-      width: 100%;
-      height: 2px;
-      background: var(--slate-200);
-      margin: 1rem 0 0.75rem;
-    }
-    .hero__wm-sub {
-      font-family: var(--font-body);
-      font-size: 0.75rem;
-      font-weight: 500;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--slate-400);
-    }
-
-    .hero__title {
-      font-family: var(--font-display);
-      font-size: clamp(2.75rem, 1.5rem + 4vw, 5rem);
-      font-weight: 700;
-      line-height: 1.06;
-      color: var(--white);
-      margin-bottom: 1.5rem;
-      letter-spacing: -0.02em;
-    }
-    .hero__title em {
-      font-style: italic;
-      color: var(--teal);
-    }
-
-    .hero__body {
-      font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
-      color: rgba(255,255,255,0.7);
-      max-width: 46ch;
-      line-height: 1.7;
-      margin-bottom: 2.5rem;
-    }
-
-    .hero__actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      align-items: center;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.375rem;
-      font-family: var(--font-body);
-      font-size: 0.9375rem;
-      font-weight: 500;
-      padding: 0.7rem 1.5rem;
-      border-radius: var(--radius-full);
-      text-decoration: none;
-      cursor: pointer;
-      border: 2px solid transparent;
-      transition: all 160ms ease;
-      white-space: nowrap;
-    }
-    .btn-dark {
-      background: var(--teal);
-      color: var(--white);
-      border-color: var(--teal);
-    }
-    .btn-dark:hover {
-      background: var(--teal-dark);
-      border-color: var(--teal-dark);
-    }
-    .btn-outline {
-      background: transparent;
-      color: var(--slate-800);
-      border-color: var(--slate-200);
-    }
-    .btn-outline:hover {
-      border-color: var(--slate-400);
-      background: var(--slate-50);
-    }
-    .hero-section .btn-outline {
-      color: var(--white);
-      border-color: rgba(255,255,255,0.35);
-    }
-    .hero-section .btn-outline:hover {
-      background: rgba(255,255,255,0.1);
-      border-color: rgba(255,255,255,0.6);
-    }
-
-    /* Hero visual — abstract mark */
-    .hero__visual {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .hero__mark {
-      width: 100%;
-      max-width: 360px;
-      aspect-ratio: 1;
-    }
-
-    /* Divider */
-    .divider {
-      max-width: 1100px;
-      margin-inline: auto;
-      padding-inline: clamp(1.5rem, 5vw, 3rem);
-    }
-    .divider hr {
-      border: none;
-      border-top: 1px solid var(--slate-200);
-    }
-
-    /* ── ABOUT ── */
-    .about {
-      max-width: 1100px;
-      margin-inline: auto;
-      padding: clamp(4rem, 8vw, 6rem) clamp(1.5rem, 5vw, 3rem);
-      display: grid;
-      grid-template-columns: 1fr 2fr;
-      gap: clamp(2rem, 5vw, 4rem);
-      align-items: start;
-    }
-    @media (max-width: 640px) { .about { grid-template-columns: 1fr; } }
-
-    .about__label {
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--slate-400);
-      padding-top: 0.25rem;
-    }
-    .about__content {}
-    .about__title {
-      font-family: var(--font-display);
-      font-size: clamp(1.5rem, 1rem + 1.5vw, 2.25rem);
-      font-weight: 700;
-      color: var(--slate-900);
-      line-height: 1.2;
-      margin-bottom: 1.25rem;
-    }
-    .about__body {
-      font-size: 1rem;
-      color: var(--slate-600);
-      line-height: 1.75;
-      max-width: 60ch;
-    }
-    .about__body + .about__body { margin-top: 1rem; }
-
-    /* ── PRODUCT CARD ── */
-    .product-section {
-      background: var(--off-white);
-      border-top: 1px solid var(--slate-200);
-      border-bottom: 1px solid var(--slate-200);
-      padding: clamp(4rem, 8vw, 6rem) clamp(1.5rem, 5vw, 3rem);
-    }
-    .product-inner {
-      max-width: 1100px;
-      margin-inline: auto;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: clamp(3rem, 6vw, 5rem);
-      align-items: center;
-    }
-    @media (max-width: 700px) { .product-inner { grid-template-columns: 1fr; } }
-
-    .product__eyebrow {
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--teal);
-      margin-bottom: 0.75rem;
-    }
-    .product__name {
-      font-family: var(--font-display);
-      font-size: clamp(2rem, 1.2rem + 2.5vw, 3.25rem);
-      font-weight: 700;
-      color: var(--slate-900);
-      line-height: 1.08;
-      margin-bottom: 0.75rem;
-    }
-    .product__tagline {
-      font-family: var(--font-display);
-      font-style: italic;
-      font-size: 1rem;
-      color: var(--slate-400);
-      margin-bottom: 1.5rem;
-    }
-    .product__body {
-      font-size: 1rem;
-      color: var(--slate-600);
-      line-height: 1.75;
-      max-width: 52ch;
-      margin-bottom: 2rem;
-    }
-    .product__actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-    }
-
-    /* Tool list */
-    .tool-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 0;
-    }
-    .tool-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 1rem;
-      padding: 1.125rem 0;
-      border-bottom: 1px solid var(--slate-200);
-    }
-    .tool-item:first-child { border-top: 1px solid var(--slate-200); }
-    .tool-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: var(--radius-md);
-      background: var(--teal-light);
-      color: var(--teal);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      margin-top: 0.1rem;
-    }
-    .tool-info {
-      display: flex;
-      flex-direction: column;
-      gap: 0.2rem;
-    }
-    .tool-name {
-      font-family: var(--font-display);
-      font-size: 0.9375rem;
-      font-weight: 600;
-      color: var(--slate-900);
-      letter-spacing: -0.01em;
-    }
-    .tool-desc {
-      font-size: 0.875rem;
-      color: var(--slate-600);
-      line-height: 1.55;
-    }
-
-    /* ── SERVICES ── */
-    .services {
-      max-width: 1100px;
-      margin-inline: auto;
-      padding: clamp(4rem, 8vw, 6rem) clamp(1.5rem, 5vw, 3rem);
-    }
-    .services__header {
-      margin-bottom: 3rem;
-    }
-    .services__eyebrow {
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--slate-400);
-      margin-bottom: 0.75rem;
-    }
-    .services__title {
-      font-family: var(--font-display);
-      font-size: clamp(1.5rem, 1rem + 1.5vw, 2.25rem);
-      font-weight: 700;
-      color: var(--slate-900);
-    }
-    .services__grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.5rem;
-    }
-    @media (max-width: 720px) { .services__grid { grid-template-columns: 1fr; } }
-    @media (min-width: 480px) and (max-width: 720px) { .services__grid { grid-template-columns: 1fr 1fr; } }
-
-    .service-card {
-      background: var(--white);
-      border: 1px solid var(--slate-200);
-      border-radius: var(--radius-xl);
-      padding: 1.75rem;
-      transition: box-shadow 160ms ease, transform 160ms ease;
-    }
-    .service-card:hover {
-      box-shadow: var(--shadow-md);
-      transform: translateY(-2px);
-    }
-    .service-card__icon {
-      width: 40px;
-      height: 40px;
-      border-radius: var(--radius-md);
-      background: var(--slate-50);
-      border: 1px solid var(--slate-200);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--slate-600);
-      margin-bottom: 1.25rem;
-    }
-    .service-card__title {
-      font-family: var(--font-display);
-      font-size: 1.125rem;
-      font-weight: 600;
-      color: var(--slate-900);
-      margin-bottom: 0.625rem;
-      line-height: 1.3;
-    }
-    .service-card__body {
-      font-size: 0.9375rem;
-      color: var(--slate-600);
-      line-height: 1.65;
-    }
-
-    /* ── CONTACT ── */
-    .contact-section {
-      background: var(--slate-900);
-      padding: clamp(4rem, 8vw, 6rem) clamp(1.5rem, 5vw, 3rem);
-    }
-    .contact-inner {
-      max-width: 1100px;
-      margin-inline: auto;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: clamp(3rem, 6vw, 5rem);
-      align-items: start;
-    }
-    @media (max-width: 680px) { .contact-inner { grid-template-columns: 1fr; } }
-
-    .contact__eyebrow {
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--slate-400);
-      margin-bottom: 1rem;
-    }
-    .contact__title {
-      font-family: var(--font-display);
-      font-size: clamp(1.75rem, 1rem + 2.5vw, 3rem);
-      font-weight: 700;
-      color: var(--white);
-      line-height: 1.12;
-      margin-bottom: 1.25rem;
-    }
-    .contact__body {
-      font-size: 1rem;
-      color: rgba(255,255,255,0.55);
-      line-height: 1.7;
-      max-width: 46ch;
-      margin-bottom: 2rem;
-    }
-    .contact__email {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-size: 0.9375rem;
-      color: rgba(255,255,255,0.55);
-      text-decoration: none;
-    }
-    .contact__email:hover { color: var(--white); }
-
-    /* Contact form */
-    .form { display: flex; flex-direction: column; gap: 1rem; }
-    .form-group { display: flex; flex-direction: column; gap: 0.375rem; }
-    .form-label {
-      font-size: 0.8125rem;
-      font-weight: 500;
-      color: rgba(255,255,255,0.6);
-    }
-    .form-field {
-      width: 100%;
-      padding: 0.75rem 1rem;
-      font-family: var(--font-body);
-      font-size: 0.9375rem;
-      color: var(--white);
-      background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,255,255,0.12);
-      border-radius: var(--radius-md);
-      transition: border-color 160ms ease, background 160ms ease;
-    }
-    .form-field::placeholder { color: rgba(255,255,255,0.3); }
-    .form-field:focus {
-      outline: none;
-      border-color: rgba(255,255,255,0.4);
-      background: rgba(255,255,255,0.09);
-    }
-    textarea.form-field { min-height: 120px; resize: vertical; }
-    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-    @media (max-width: 480px) { .form-row { grid-template-columns: 1fr; } }
-
-    .btn-submit {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.375rem;
-      font-family: var(--font-body);
-      font-size: 0.9375rem;
-      font-weight: 500;
-      color: var(--slate-900);
-      background: var(--white);
-      padding: 0.8rem 1.75rem;
-      border-radius: var(--radius-full);
-      border: none;
-      cursor: pointer;
-      transition: background 160ms ease, opacity 160ms ease;
-      margin-top: 0.5rem;
-      width: 100%;
-    }
-    .btn-submit:hover { background: var(--slate-50); }
-
-    /* Form success */
-    #form-success {
-      display: none;
-      text-align: center;
-      padding: 2.5rem 1rem;
-      color: rgba(255,255,255,0.7);
-    }
-    #form-success strong {
-      display: block;
-      font-family: var(--font-display);
-      font-size: 1.5rem;
-      font-weight: 700;
-      color: var(--white);
-      margin-bottom: 0.5rem;
-    }
-
-    /* ── FOOTER ── */
-    .footer {
-      border-top: 1px solid var(--slate-200);
-      padding: 2rem clamp(1.5rem, 5vw, 3rem);
-    }
-    .footer__inner {
-      max-width: 1100px;
-      margin-inline: auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 1rem;
-    }
-    .footer__copy {
-      font-size: 0.8125rem;
-      color: var(--slate-400);
-    }
-    .footer__links {
-      display: flex;
-      gap: 1.5rem;
-    }
-    .footer__links a {
-      font-size: 0.8125rem;
-      color: var(--slate-400);
-      text-decoration: none;
-    }
-    .footer__links a:hover { color: var(--slate-800); }
-
-    /* ── SCROLL FADE-IN ── */
-    .fade-in {
-      opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 0.55s cubic-bezier(0.16,1,0.3,1), transform 0.55s cubic-bezier(0.16,1,0.3,1);
-    }
-    .fade-in.visible { opacity: 1; transform: none; }
-
-    @media (prefers-reduced-motion: reduce) {
-      .fade-in { opacity: 1; transform: none; transition: none; }
-    }
-
-    /* Focus styles */
-    :focus-visible {
-      outline: 2px solid var(--slate-600);
-      outline-offset: 3px;
-      border-radius: var(--radius-sm);
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Left Coast Learning LLC | Instructional Design &amp; Accessibility</title>
+<meta name="description" content="Left Coast Learning partners with colleges and universities on accessible course design, AI training, websites, video and digital media.">
+<link rel="icon" href="favicon.svg">
+<link rel="preload" href="clash-display-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
 </head>
-<body>
-
-<!-- ══ NAV ══ -->
-<header class="nav" role="banner">
-  <div class="nav__inner">
-    <a href="#" class="nav__logo" aria-label="Left Coast Learning home">
-      <img src="./logo.png" alt="Left Coast Learning LLC" style="height: 40px; width: auto; display: block;" />
-    </a>
-    <a href="#contact" class="nav__cta">Get in touch</a>
-  </div>
+<body id="top">
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header">
+ <div class="wrap header-inner">
+  <a href="#top" class="brand" aria-label="Left Coast Learning LLC, back to top"><img src="studio-brand.png" alt="" width="1617" height="265"></a>
+  <nav aria-label="Main">
+   <button class="menu-btn" aria-expanded="false" aria-controls="nav-list">Menu <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h20M2 12h20M2 18h20" stroke="currentColor" stroke-width="2"/></svg></button>
+   <ul id="nav-list" class="nav-list">
+    <li><a href="#about">About us</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#approach">Our approach</a></li>
+    <li class="compact"><a href="#contact">Get in touch</a></li>
+   </ul>
+  </nav>
+  <a href="#contact" class="btn reach">Get in touch</a>
+ </div>
 </header>
-
-<!-- ══ HERO ══ -->
 <main id="main">
-<div class="hero-section">
-<section class="hero" aria-labelledby="hero-heading">
-  <div class="hero__copy">
-    <h1 class="hero__title" id="hero-heading">
-      We build tools<br>educators <em>actually use.</em>
-    </h1>
-    <p class="hero__body">
-      Left Coast Learning is a California-based EdTech company building accessible, modern technology for learning and education.
-    </p>
-    <div class="hero__actions">
-      <a href="https://remedy508.com" class="btn btn-dark" target="_blank" rel="noopener">
-        Visit Remedy508
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-      </a>
-      <a href="#contact" class="btn btn-outline">Get in touch</a>
-    </div>
+<section class="hero art" id="about" aria-labelledby="hero-title">
+ <div class="vista" aria-hidden="true"><img src="printwave.webp" alt="" fetchpriority="high"></div>
+ <div class="wrap hero-grid">
+  <img class="students" src="students.webp" alt="Two college students walking together with books and a laptop." fetchpriority="high">
+  <h1 id="hero-title">Better design.<br><span>Better learning.</span></h1>
+  <p class="intro">We partner with colleges and universities to design accessible courses, build websites, and train faculty to use AI in their teaching.</p>
+  <div class="hero-ctas">
+   <a href="#services" class="btn reach">Explore services</a>
+   <a href="#contact" class="btn reach inquire">Discuss a project</a>
   </div>
-
-
+  <button class="motion" type="button" hidden aria-label="Pause animation" title="Pause animation"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M5 3h3v14H5zM12 3h3v14h-3z"/></svg></button>
+ </div>
 </section>
-</div>
-
-<div class="divider"><hr /></div>
-
-<!-- ══ ABOUT ══ -->
-<section class="about fade-in" aria-labelledby="about-heading">
-  <p class="about__label">About</p>
-  <div class="about__content">
-    <h2 class="about__title" id="about-heading">
-      The company behind<br>Remedy508
-    </h2>
-    <p class="about__body">
-      Left Coast Learning LLC is a California-based EdTech company with a deep background in accessibility, eLearning, and education technology.
-    </p>
-    <p class="about__body">
-      We build products that support teaching and learning and take on consulting work across instructional design, accessibility remediation, and EdTech strategy. If you're building something in this space, we'd love to talk.
-    </p>
-  </div>
-</section>
-
-<div class="divider"><hr /></div>
-
-<!-- ══ PRODUCT ══ -->
-<section class="product-section" aria-labelledby="product-heading">
-  <div class="product-inner">
-    <div class="fade-in">
-      <p class="product__eyebrow">Flagship Product</p>
-      <h2 class="product__name" id="product-heading">Remedy508</h2>
-      <p class="product__tagline">"Not Accessible, Not Acceptable™"</p>
-      <p class="product__body">
-        An AI-powered accessibility platform with four tools that remediate Word docs and PDFs, video and audio, Canvas HTML, and images — returning content built toward WCAG 2.1 Level AA, ready for a final human review. Purpose-built for higher education institutions.
-      </p>
-      <div class="product__actions">
-        <a href="https://remedy508.com" class="btn btn-dark" target="_blank" rel="noopener">
-          Go to Remedy508
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </a>
-        <a href="https://remedy508.com/pricing" class="btn btn-outline" target="_blank" rel="noopener">View pricing</a>
+<section class="services" id="services" aria-labelledby="services-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker kicker-light">Services</p>
+        <h2 id="services-title">Where AI meets good design and real access.</h2>
+        <p class="section-lede">Practical help that moves projects forward, from strategy to the finished product.</p>
       </div>
-    </div>
-
-    <div class="fade-in">
-      <ul class="tool-list" role="list" aria-label="Remedy508 tools">
-        <li class="tool-item">
-          <span class="tool-icon" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
-          </span>
-          <div class="tool-info">
-            <strong class="tool-name">Remedy Docs</strong>
-            <span class="tool-desc">Remediates Word docs and PDFs in one pass — headings, alt text, and reading order — automatically handling multi-column layouts, tables, and scanned pages.</span>
-          </div>
+      <ul class="service-grid">
+        <li class="service service-feature">
+          <span class="num" aria-hidden="true">01</span>
+          <h3>AI Consulting &amp; Integration</h3>
+          <p>Bring generative AI into your training, course design and daily workflows with clear guidance, hands-on workshops and responsible-use practices.</p>
+          <ul class="tags"><li>Generative AI</li><li>Workshops</li><li>AI for eLearning</li></ul>
         </li>
-        <li class="tool-item">
-          <span class="tool-icon" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
-          </span>
-          <div class="tool-info">
-            <strong class="tool-name">Remedy Video</strong>
-            <span class="tool-desc">Turns any video or audio file into a timecoded transcript, ready for captions.</span>
-          </div>
+        <li class="service">
+          <span class="num" aria-hidden="true">02</span>
+          <h3>Accessibility Consulting &amp; Auditing</h3>
+          <p>WCAG and Section 508 reviews, document and course remediation, and training so your team can keep content accessible.</p>
         </li>
-        <li class="tool-item">
-          <span class="tool-icon" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-          </span>
-          <div class="tool-info">
-            <strong class="tool-name">Remedy Canvas</strong>
-            <span class="tool-desc">Fixes heading hierarchy, color contrast, missing alt text, and table issues in Canvas page HTML.</span>
-          </div>
+        <li class="service">
+          <span class="num" aria-hidden="true">03</span>
+          <h3>Instructional Design &amp; eLearning</h3>
+          <p>Interactive modules, simulations and learning objects built in Storyline, Captivate, Canva and custom code.</p>
         </li>
-        <li class="tool-item">
-          <span class="tool-icon" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-          </span>
-          <div class="tool-info">
-            <strong class="tool-name">Remedy Images</strong>
-            <span class="tool-desc">Writes concise alt text for images, plus long descriptions for complex charts.</span>
-          </div>
+        <li class="service">
+          <span class="num" aria-hidden="true">04</span>
+          <h3>Online Courses &amp; LMS</h3>
+          <p>New course builds, conversions and templates for Canvas, Moodle, Blackboard and Litmos.</p>
+        </li>
+        <li class="service">
+          <span class="num" aria-hidden="true">05</span>
+          <h3>Video Production &amp; Editing</h3>
+          <p>Training videos, tutorials, workshop recordings and event videos, captioned and ready to share.</p>
+        </li>
+        <li class="service">
+          <span class="num" aria-hidden="true">06</span>
+          <h3>Web Design &amp; Development</h3>
+          <p>Fast, accessible websites for organizations, small businesses and software products.</p>
+        </li>
+        <li class="service">
+          <span class="num" aria-hidden="true">07</span>
+          <h3>Graphic Design &amp; Custom Media</h3>
+          <p>Course banners, infographics, social graphics and branded visuals that look sharp and stay readable.</p>
+        </li>
+        <li class="service service-cta">
+          <h3>Not sure where to start?</h3>
+          <p>Tell us what you're working on and we'll suggest the right mix of services.</p>
+          <a href="#contact" class="btn btn-accent btn-sm">Start a conversation
+          </a>
         </li>
       </ul>
     </div>
-  </div>
-</section>
-
-<!-- ══ SERVICES ══ -->
-<section class="services fade-in" aria-labelledby="services-heading">
-  <div class="services__header">
-    <p class="services__eyebrow">Services</p>
-    <h2 class="services__title" id="services-heading">What we do</h2>
-  </div>
-  <div class="services__grid">
-    <div class="service-card">
-      <div class="service-card__icon" aria-hidden="true">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+  </section><section class="approach" id="approach" aria-labelledby="approach-title">
+<div class="wrap">
+<div class="section-head">
+<p class="kicker"><span class="dot" aria-hidden="true"></span>Our approach</p>
+<h2 id="approach-title">A fair shot starts with <span class="hl">good design.</span></h2></div>
+<div class="principles">
+<article><h3>Accessibility from day one</h3><p>We plan for keyboard navigation, screen readers, captions, and readable contrast while we design. That way, a student can start the first assignment without waiting for an alternate format.</p></article>
+<article><h3>Clarity at every step</h3><p>Students should be able to answer three questions when they open a module: What will I learn? What do I need to do? How will I know I’ve done it well? We build those answers into the course.</p></article>
+<article><h3>Equity in practice</h3><p>A student studying on a phone between shifts deserves the same lesson as a student at a campus computer. We pair video with transcripts and design materials for smaller screens and slower connections.</p></article>
+</div></div></section><section class="contact" id="contact" aria-labelledby="contact-title">
+    <div class="wrap contact-grid">
+      <div class="contact-copy">
+        <p class="kicker kicker-light">Contact</p>
+        <h2 id="contact-title">Have a project in mind? <span class="hl hl-dark">Let's build it.</span></h2>
+        <p>Tell us a little about what you need, and we'll follow up to set up a time to talk. If you're sharing an RFP, include the link and response deadline.</p>
+        <a class="text-link text-link-light" href="mailto:leftcoastlearning@outlook.com">leftcoastlearning@outlook.com</a>
       </div>
-      <h3 class="service-card__title">Instructional Design</h3>
-      <p class="service-card__body">Course development, eLearning production, and curriculum design for educators, organizations, and online programs.</p>
-    </div>
-    <div class="service-card">
-      <div class="service-card__icon" aria-hidden="true">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-      </div>
-      <h3 class="service-card__title">Accessibility Remediation</h3>
-      <p class="service-card__body">PDF, document, and media remediation to meet WCAG 2.1 AA and Section 508 compliance standards.</p>
-    </div>
-    <div class="service-card">
-      <div class="service-card__icon" aria-hidden="true">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-      </div>
-      <h3 class="service-card__title">EdTech Consulting</h3>
-      <p class="service-card__body">Strategic guidance for educators and organizations on technology adoption, accessibility planning, and digital learning.</p>
-    </div>
-  </div>
-</section>
-
-<div class="divider"><hr /></div>
-
-<!-- ══ CONTACT ══ -->
-<section class="contact-section" id="contact" aria-labelledby="contact-heading">
-  <div class="contact-inner">
-    <div class="fade-in">
-      <p class="contact__eyebrow">Get in touch</p>
-      <h2 class="contact__title" id="contact-heading">Let's build something together.</h2>
-      <p class="contact__body">Have a project in mind? Looking for an experienced EdTech partner to help bring it to life? Reach out and we'll get back to you within one business day.</p>
-
-    </div>
-
-    <div class="fade-in">
-      <form id="contact-form" novalidate aria-label="Contact form">
-        <div id="form-success" role="status" aria-live="polite">
-          <strong>Message sent.</strong>
-          We'll be in touch within one business day.
+      <form class="form" id="contact-form" action="https://formspree.io/f/mvzykwkz" method="post">
+        <div class="field">
+          <label for="f-name">Name <span class="req" aria-hidden="true">*</span></label>
+          <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="e-name">
+          <p class="err" id="e-name" aria-live="polite"></p>
         </div>
-        <div id="form-fields">
-          <div class="form-row">
-            <div class="form-group">
-              <label class="form-label" for="fname">First name <span aria-hidden="true">*</span></label>
-              <input class="form-field" type="text" id="fname" name="first_name" required autocomplete="given-name" placeholder="First name" />
-            </div>
-            <div class="form-group">
-              <label class="form-label" for="lname">Last name <span aria-hidden="true">*</span></label>
-              <input class="form-field" type="text" id="lname" name="last_name" required autocomplete="family-name" placeholder="Last name" />
-            </div>
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="email">Email <span aria-hidden="true">*</span></label>
-            <input class="form-field" type="email" id="email" name="email" required autocomplete="email" placeholder="you@institution.edu" />
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="institution">Institution</label>
-            <input class="form-field" type="text" id="institution" name="institution" autocomplete="organization" placeholder="Institution" />
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="message">Message <span aria-hidden="true">*</span></label>
-            <textarea class="form-field" id="message" name="message" required placeholder="Tell us what you're working on…"></textarea>
-          </div>
-          <button type="submit" class="btn-submit">
-            Send message
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        <div class="field">
+          <label for="f-email">Email <span class="req" aria-hidden="true">*</span></label>
+          <input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email">
+          <p class="err" id="e-email" aria-live="polite"></p>
+        </div>
+        <div class="field">
+          <label for="f-org">Organization <span class="opt">(optional)</span></label>
+          <input id="f-org" name="organization" type="text" autocomplete="organization">
+        </div>
+        <div class="field">
+          <label for="f-service">What can we help with?</label>
+          <select id="f-service" name="service">
+            <option value="">Choose a service</option><option>AI consulting or training</option>
+            <option>Accessibility audit or remediation</option>
+            <option>Instructional design or eLearning</option>
+            <option>Online course or LMS</option>
+            <option>Video production</option>
+            <option>Website design or development</option>
+            <option>Graphic design</option>
+            <option>Something else</option>
+          </select>
+        </div>
+        <div class="field field-full">
+          <label for="f-msg">Project details <span class="req" aria-hidden="true">*</span></label>
+          <textarea id="f-msg" name="message" rows="5" required aria-describedby="e-msg"></textarea>
+          <p class="err" id="e-msg" aria-live="polite"></p>
+        </div>
+        <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="field-full form-foot">
+          <p class="req-note"><span aria-hidden="true">*</span> Required field</p>
+          <button type="submit" class="btn btn-accent">Send message
           </button>
         </div>
+        <div class="form-status field-full" id="form-status" role="status" aria-live="polite"></div>
       </form>
     </div>
-  </div>
-</section>
+  </section>
 </main>
-
-<!-- ══ FOOTER ══ -->
-<footer class="footer" role="contentinfo">
-  <div class="footer__inner">
-    <p class="footer__copy">&copy; 2026 Left Coast Learning LLC. All rights reserved.</p>
-
-  </div>
-</footer>
-
+<footer class="site-footer"><div class="wrap footer-inner">
+<a href="#top"><img class="footer-logo" src="studio-brand.png" alt="Left Coast Learning LLC"></a>
+<p>© 2026 Left Coast Learning LLC</p><a class="text-link" href="#top">Back to top</a></div></footer>
 <script>
-  // ── Scroll fade-in
-  const observer = new IntersectionObserver(
-    (entries) => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } }),
-    { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
-  );
-  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+const art=document.querySelector('.art'),motion=art.querySelector('.motion'),preference=matchMedia('(prefers-reduced-motion: reduce)');
+function setMotion(active){
+ art.classList.toggle('playing',active);
+ motion.title=active?'Pause animation':'Play animation';
+ motion.setAttribute('aria-label',motion.title);
+ motion.querySelector('path').setAttribute('d',active?'M5 3h3v14H5zM12 3h3v14h-3z':'M5 3L17 10 5 17Z');
+}
+function syncMotion(){motion.hidden=preference.matches;setMotion(!preference.matches)}
+syncMotion();preference.addEventListener('change',syncMotion);
+motion.onclick=()=>setMotion(!art.classList.contains('playing'));
 
-  // ── Contact form
-  const form = document.getElementById('contact-form');
-  const fields = document.getElementById('form-fields');
-  const success = document.getElementById('form-success');
-  form.addEventListener('submit', async e => {
-    e.preventDefault();
-    const required = form.querySelectorAll('[required]');
-    let valid = true;
-    required.forEach(el => {
-      if (!el.value.trim()) { el.style.borderColor = 'rgba(255,100,100,0.6)'; valid = false; }
-      else { el.style.borderColor = ''; }
-    });
-    if (!valid) return;
-    await fetch('https://formspree.io/f/mvzykwkz', {
-      method: 'POST',
-      body: new FormData(form),
-      headers: { 'Accept': 'application/json' }
-    });
-    fields.style.display = 'none';
-    success.style.display = 'block';
-  });
-
-  // ── Smooth scroll for anchor links
-  document.querySelectorAll('a[href^="#"]').forEach(a => {
-    a.addEventListener('click', e => {
-      const target = document.querySelector(a.getAttribute('href'));
-      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
-    });
-  });
-</script>
-
-</body>
-</html>
+const menu=document.querySelector('.menu-btn'),nav=document.querySelector('#nav-list'),header=document.querySelector('header');
+function toggle(open){menu.setAttribute('aria-expanded',open);nav.classList.toggle('open',open)}
+menu.onclick=()=>toggle(!nav.classList.contains('open'));
+document.addEventListener('click',e=>{if(!menu.contains(e.target))toggle(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){toggle(false);menu.focus()}});
+addEventListener('scroll',()=>header.classList.toggle('scrolled',scrollY>5),{passive:true});
+const form=document.querySelector('form'),msg=document.querySelector('#form-status'),btn=form.querySelector('button');
+form.noValidate=true;
+function check(field){
+const err=field.validity.valid&&field.value.trim()?'':field.type==='email'?'Enter a valid email address.':field.name==='name'?'Enter your name.':'Tell us about your project.';
+document.querySelector('#e-'+field.id.slice(2)).textContent=err;field.setAttribute('aria-invalid',!!err);return !err
+}
+form.oninput=e=>{if(e.target.getAttribute('aria-invalid')==='true')check(e.target)};
+form.onsubmit=async e=>{
+e.preventDefault();
+const errors=[...form.querySelectorAll('[required]')].filter(f=>!check(f));
+if(errors.length){errors[0].focus();return}
+btn.disabled=true;msg.className='form-status field-full';msg.textContent='Sending…';
+try{
+const response=await fetch(form.action,{method:'POST',body:new FormData(form),headers:{Accept:'application/json'},signal:AbortSignal.timeout(20000)});
+if(!response.ok)throw Error();
+msg.classList.add('ok');msg.textContent='Thank you. Your message was sent.';form.reset()
+}catch{msg.classList.add('bad');msg.textContent='We could not confirm delivery. Please email leftcoastlearning@outlook.com.'}
+finally{btn.disabled=false}
+}
+</script></body></html>
